@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go Runner — Platform Recommendation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink: #1a1f2e;
+  --muted: #5a6478;
+  --faint: #8a93a6;
+  --rule: #dde2ec;
+  --bg: #f5f6f8;
+  --white: #ffffff;
+  --orange: #e8621a;
+  --orange-pale: #fdf2ec;
+  --green: #1a6b4a;
+  --green-pale: #edf7f2;
+  --purple: #5a3472;
+  --purple-pale: #f3eef8;
+  --red-pale: #fef2f2;
+  --red: #c0392b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--white);
+  box-shadow: 0 2px 24px rgba(0,0,0,0.08);
+}
+
+/* ── HEADER ── */
+.doc-header {
+  padding: 48px 64px 36px;
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+.doc-title-block h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.doc-title-block .subtitle {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  max-width: 480px;
+  line-height: 1.55;
+}
+.doc-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+.doc-meta p {
+  font-size: 12px;
+  color: var(--faint);
+  line-height: 1.8;
+}
+.doc-meta strong {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ── BODY ── */
+.doc-body { padding: 0 64px 64px; }
+
+/* ── SECTION ── */
+.section {
+  padding-top: 48px;
+  border-top: 1px solid var(--rule);
+  margin-top: 48px;
+}
+.section:first-child { border-top: none; padding-top: 48px; }
+
+.section-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.section-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.section-lead {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 680px;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+/* ── CONCERN BLOCK ── */
+.concern-block {
+  background: var(--ink);
+  color: white;
+  border-radius: 8px;
+  padding: 28px 36px;
+  margin-bottom: 28px;
+}
+.concern-block p {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.88);
+}
+.concern-block cite {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.rebuttal-list { list-style: none; margin-top: 4px; }
+.rebuttal-list li {
+  display: flex;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: flex-start;
+}
+.rebuttal-list li:last-child { border-bottom: none; }
+.rebuttal-num {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.rebuttal-list li h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.rebuttal-list li p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+/* ── COMPARISON TABLE ── */
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.comp-table th {
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: 2px solid var(--rule);
+}
+.comp-table th.h-task { color: var(--muted); width: 32%; }
+.comp-table th.h-a { color: var(--red); background: var(--red-pale); border-radius: 6px 0 0 0; width: 34%; }
+.comp-table th.h-b { color: var(--green); background: var(--green-pale); border-radius: 0 6px 0 0; width: 34%; }
+
+.comp-table td {
+  padding: 13px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.5;
+}
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table td.task-col { font-weight: 500; color: var(--ink); font-size: 13px; }
+.comp-table td.a-col { background: #fffafa; color: #7a2020; }
+.comp-table td.b-col { background: var(--green-pale); color: var(--green); }
+.comp-table .badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.badge-a { background: #fde8e8; color: #922b21; }
+.badge-b { background: #d4edda; color: #145a32; }
+
+/* ── FLOW DIAGRAM ── */
+.flow-wrap {
+  margin-top: 8px;
+}
+.flow-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+}
+.flow-tab {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--rule);
+  color: var(--muted);
+  background: transparent;
+  transition: all 0.15s;
+}
+.flow-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+.flow-diagram { display: none; }
+.flow-diagram.active { display: block; }
+
+.flow-legend {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+.flow-note {
+  margin-top: 16px;
+  padding: 12px 18px;
+  background: var(--orange-pale);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  font-size: 12.5px;
+  color: #8a3a0a;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+/* ── TEAM PANELS ── */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 4px;
+}
+.team-panel {
+  border-radius: 10px;
+  padding: 28px 30px;
+  border: 1px solid var(--rule);
+}
+.team-panel.p-odoo { border-top: 3px solid var(--purple); }
+.team-panel.p-shopify { border-top: 3px solid var(--green); }
+.team-panel-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.tag-odoo { color: var(--purple); }
+.tag-shopify { color: var(--green); }
+.team-panel h4 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.team-list { list-style: none; }
+.team-list li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.team-list li:last-child { border-bottom: none; }
+.team-list li::before {
+  content: '→';
+  color: var(--faint);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.team-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.6;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+
+/* ── TIMELINE ── */
+.timeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+.tl-card { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.tl-head { padding: 18px 24px; }
+.tl-head.a { background: #f7f8fa; border-bottom: 1px solid var(--rule); }
+.tl-head.b { background: var(--ink); color: white; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.tl-head .option-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.tl-head.a .option-label { color: var(--faint); }
+.tl-head.b .option-label { color: var(--orange); }
+.tl-head h4 { font-size: 15px; font-weight: 600; }
+.tl-head.a h4 { color: var(--ink); }
+.tl-head.b h4 { color: white; }
+
+.tl-body { padding: 20px 24px; }
+.tl-row { margin-bottom: 16px; }
+.tl-row:last-child { margin-bottom: 0; }
+.tl-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.tl-task { font-size: 13px; font-weight: 500; color: var(--ink); }
+.tl-task.warn { color: var(--red); }
+.tl-task.good { color: var(--green); }
+.tl-weeks { font-size: 13px; font-weight: 700; }
+.tl-weeks.warn { color: var(--red); }
+.tl-weeks.good { color: var(--green); }
+.tl-sub { font-size: 11px; color: var(--faint); margin-bottom: 6px; line-height: 1.4; }
+.tl-bar-bg { height: 5px; background: var(--rule); border-radius: 3px; }
+.tl-bar { height: 5px; border-radius: 3px; }
+.bar-grey { background: #adb5c7; }
+.bar-red { background: var(--red); }
+.bar-green { background: var(--green); }
+.bar-orange { background: var(--orange); }
+.bar-blue { background: #2563eb; }
+
+.tl-total {
+  padding: 14px 24px;
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tl-total .lbl { font-size: 11px; font-weight: 600; color: var(--faint); letter-spacing: 1px; text-transform: uppercase; }
+.tl-total .val { font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 700; }
+.tl-footer {
+  padding: 12px 24px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  border-top: 1px solid var(--rule);
+}
+.tl-footer.warn { background: #fef9f9; color: #922b21; }
+.tl-footer.good { background: var(--green-pale); color: var(--green); }
+
+.savings-box {
+  border: 2px solid var(--orange);
+  border-radius: 10px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--orange-pale);
+}
+.savings-box h4 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.savings-box p { font-size: 13px; color: #7a3a10; line-height: 1.6; max-width: 480px; }
+.savings-num {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.savings-num small { font-size: 22px; font-weight: 400; }
+
+/* ── RECOMMENDATION ── */
+.rec-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0 32px; }
+.rec-pillar {
+  padding: 22px 22px;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--orange);
+  border-radius: 0 0 8px 8px;
+}
+.rec-pillar h4 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.rec-pillar p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+.closing-line {
+  background: var(--ink);
+  border-radius: 8px;
+  padding: 28px 36px;
+  color: white;
+}
+.closing-line p {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.85);
+}
+.closing-line p span { color: var(--orange); font-style: normal; font-weight: 700; }
+
+/* ── PRINT ── */
+@media print {
+  body { background: white; padding: 0; }
+  .page { box-shadow: none; }
+  .flow-tabs { display: none; }
+  .flow-diagram { display: block !important; margin-bottom: 32px; }
+  .section { page-break-inside: avoid; }
+  .timeline-grid { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="doc-title-block">
+      <h1>Go Runner — Platform Recommendation:<br>Shopify + Odoo</h1>
+      <p class="subtitle">An assessment of the two platform options for Go Runner, addressing resource concerns and presenting the case for a Shopify-led architecture integrated with Odoo.</p>
+    </div>
+    <div class="doc-meta">
+      <p><strong>Prepared for</strong><br>Olympia Souq</p>
+      <p style="margin-top:10px;"><strong>Date</strong><br>April 2026</p>
+      <p style="margin-top:10px;"><strong>Classification</strong><br>Confidential</p>
+    </div>
+  </div>
+
+  <div class="doc-body">
+
+    <!-- 1. CONCERN -->
+    <div class="section">
+      <div class="section-num">01 — The concern on the table</div>
+      <h2 class="section-title">Addressing the resource question directly.</h2>
+      <p class="section-lead">The primary concern raised is that adopting Shopify alongside Odoo will require additional resources to manage a second platform. This document makes the case that the opposite is true — the proposed architecture reduces the dependency on specialist developers and enables the operations and marketing teams to manage day-to-day tasks without technical involvement.</p>
+
+      <div class="concern-block">
+        <p>"If we use Shopify, won't we need more people to manage it?"</p>
+        <cite>Stakeholder — April 2026</cite>
+      </div>
+
+      <ul class="rebuttal-list">
+        <li>
+          <div class="rebuttal-num">1</div>
+          <div>
+            <h4>Shopify is designed for non-technical teams</h4>
+            <p>Products, promotions, banners, collections, and discounts are managed through a clean admin interface by marketing staff — no developer required, no deployment cycle, no waiting. Changes go live immediately. The Odoo website builder does not offer this level of accessibility; most changes require an Odoo developer to implement and test.</p>
+          </div>
+        </li>
+        <li>
+          <div class="rebuttal-num">2</div>
+          <div>
+            <h4>The Odoo integration eliminates repetitive manual work</h4>
+            <p>The custom connector we build will automate the full operational loop: products created in Odoo appear on Shopify automatically; orders placed on Shopify create sale orders in Odoo without any manual entry; fulfillment status syncs back to the customer in real time. The team does not manage two systems — they manage one, and the connector handles the bridge.</p>
+          </div>
+        </li>
+        <li>
+          <div class="rebuttal-num">3</div>
+          <div>
+            <h4>The mobile app maintains itself</h4>
+            <p>The iOS and Android app is built on Shopify's Storefront API. All product data, pricing, promotions, and inventory are pulled live from Shopify — there is no separate app content to maintain. When the marketing team updates Shopify, the app reflects those changes instantly, with no new app release required. On an Odoo-based app, every content change requires a developer and a new app store submission.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 2. COMPARISON -->
+    <div class="section">
+      <div class="section-num">02 — Developer dependency</div>
+      <h2 class="section-title">Who needs to be involved for each task?</h2>
+      <p class="section-lead">The table below maps common operational tasks to the person responsible under each option. The core difference is that Option A (Odoo) routes almost everything through a developer, while Option B (Shopify + Odoo) empowers the marketing and operations teams to act independently.</p>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th class="h-task">Task</th>
+            <th class="h-a">Option A — Odoo Multi-Website</th>
+            <th class="h-b">Option B — Shopify + Odoo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="task-col">Change homepage banner or seasonal promotion</td>
+            <td class="a-col">Odoo Developer<br><span class="badge badge-a">Half a day + deployment</span></td>
+            <td class="b-col">Marketing Team<br><span class="badge badge-b">5 minutes in Shopify admin</span></td>
+          </tr>
+          <tr>
+            <td class="task-col">Add or update a discount / campaign code</td>
+            <td class="a-col">Odoo Developer<br><span class="badge badge-a">Configuration + testing required</span></td>
+            <td class="b-col">Marketing Team<br><span class="badge badge-b">Built-in discount UI, no code</span></td>
+          </tr>
+          <tr>
+            <td class="task-col">Add a new product with size/colour variants</td>
+            <td class="a-col">Odoo Developer<br><span class="badge badge-a">Configure in Odoo + publish to website</span></td>
+            <td class="b-col">Product Manager in Odoo<br><span class="badge badge-b">Connector auto-publishes to Shopify &amp; app</span></td>
+          </tr>
+          <tr>
+            <td class="task-col">Update content visible in the mobile app</td>
+            <td class="a-col">Mobile Developer<br><span class="badge badge-a">Code change + App Store resubmission (1–2 weeks)</span></td>
+            <td class="b-col">No one<br><span class="badge badge-b">App reads Shopify live — updates instantly</span></td>
+          </tr>
+          <tr>
+            <td class="task-col">Set up abandoned cart / welcome email automation</td>
+            <td class="a-col">Odoo Developer<br><span class="badge badge-a">Custom module or complex configuration</span></td>
+            <td class="b-col">Marketing Team<br><span class="badge badge-b">Klaviyo drag-and-drop, no code</span></td>
+          </tr>
+          <tr>
+            <td class="task-col">Launch a customer loyalty / rewards program</td>
+            <td class="a-col">Odoo Developer<br><span class="badge badge-a">Custom module build — weeks of development</span></td>
+            <td class="b-col">Operations Team<br><span class="badge badge-b">Smile.io app — 1–2 days to configure</span></td>
+          </tr>
+          <tr>
+            <td class="task-col">View sales, conversion rate, and order analytics</td>
+            <td class="a-col">Odoo Developer<br><span class="badge badge-a">Developer-built custom reports</span></td>
+            <td class="b-col">Anyone<br><span class="badge badge-b">Built-in Shopify analytics dashboard</span></td>
+          </tr>
+          <tr>
+            <td class="task-col">A/B test a product page or checkout flow</td>
+            <td class="a-col">Odoo Developer<br><span class="badge badge-a">Not available without significant custom dev</span></td>
+            <td class="b-col">Marketing Team<br><span class="badge badge-b">Native Shopify or via third-party app</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. INTEGRATION FLOW -->
+    <div class="section">
+      <div class="section-num">03 — Integration architecture</div>
+      <h2 class="section-title">Once connected, operations run themselves.</h2>
+      <p class="section-lead">The custom Odoo ↔ Shopify connector automates the four core data flows. Each flow below represents a fully automated process — no manual steps, no dual entry, no reconciliation required from the team.</p>
+
+      <div class="flow-wrap">
+        <div class="flow-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#e8621a;"></div> Customer</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#1a6b4a;"></div> Shopify</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#5a3472;"></div> Odoo</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#e8621a; opacity:0.4;"></div> Auto sync (no manual step)</div>
+        </div>
+
+        <div class="flow-tabs">
+          <button class="flow-tab active" onclick="showFlow('order', this)">Order Flow</button>
+          <button class="flow-tab" onclick="showFlow('product', this)">Product Sync</button>
+          <button class="flow-tab" onclick="showFlow('inventory', this)">Inventory Sync</button>
+          <button class="flow-tab" onclick="showFlow('return', this)">Returns</button>
+        </div>
+
+        <!-- ORDER FLOW -->
+        <div class="flow-diagram active" id="flow-order">
+          <svg viewBox="0 0 960 290" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <defs>
+              <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L7,3 z" fill="#adb5c7"/>
+              </marker>
+              <marker id="arr-auto" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L7,3 z" fill="#e8621a"/>
+              </marker>
+            </defs>
+
+            <!-- ROW 1 -->
+            <rect x="8" y="20" width="135" height="70" rx="8" fill="#e8621a"/>
+            <text x="75" y="50" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Customer</text>
+            <text x="75" y="68" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">App or Website</text>
+
+            <!-- Arrow: Customer → Shopify. Label sits below the line. -->
+            <line x1="143" y1="55" x2="207" y2="55" stroke="#adb5c7" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="175" y="72" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#adb5c7">places order</text>
+
+            <rect x="210" y="20" width="135" height="70" rx="8" fill="#1a6b4a"/>
+            <text x="277" y="50" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Shopify</text>
+            <text x="277" y="68" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Order received &amp; confirmed</text>
+
+            <!-- Arrow: Shopify → Odoo. AUTO pill badge above the line. -->
+            <line x1="345" y1="55" x2="409" y2="55" stroke="#e8621a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-auto)"/>
+            <rect x="354" y="42" width="46" height="16" rx="8" fill="white" stroke="#e8621a" stroke-width="1.2"/>
+            <text x="377" y="54" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#e8621a">AUTO</text>
+
+            <rect x="412" y="20" width="135" height="78" rx="8" fill="#5a3472"/>
+            <text x="479" y="48" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Odoo</text>
+            <text x="479" y="66" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Sale Order created</text>
+            <text x="479" y="84" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,0.6)">+ accounting entry</text>
+
+            <!-- Customer push notif — top right, same column as Shopify status below -->
+            <rect x="816" y="20" width="136" height="70" rx="8" fill="#e8621a"/>
+            <text x="884" y="48" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Customer</text>
+            <text x="884" y="64" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Push notification</text>
+            <text x="884" y="80" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,0.65)">"Your order shipped"</text>
+
+            <!-- Vertical down: Odoo SO → Odoo Delivery -->
+            <line x1="479" y1="98" x2="479" y2="148" stroke="#adb5c7" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- ROW 2 -->
+            <rect x="412" y="150" width="135" height="78" rx="8" fill="#5a3472"/>
+            <text x="479" y="178" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Odoo</text>
+            <text x="479" y="196" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Delivery order</text>
+            <text x="479" y="214" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,0.6)">Warehouse picks &amp; ships</text>
+
+            <!-- Arrow: Delivery → Fulfilled. Label below. -->
+            <line x1="547" y1="189" x2="611" y2="189" stroke="#adb5c7" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="579" y="206" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#adb5c7">fulfilled</text>
+
+            <rect x="614" y="150" width="135" height="78" rx="8" fill="#5a3472"/>
+            <text x="681" y="178" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Odoo</text>
+            <text x="681" y="196" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Marked delivered</text>
+            <text x="681" y="214" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,0.6)">Stock deducted</text>
+
+            <!-- Arrow: Fulfilled → Shopify status. AUTO pill badge above. -->
+            <line x1="749" y1="189" x2="813" y2="189" stroke="#e8621a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-auto)"/>
+            <rect x="758" y="176" width="46" height="16" rx="8" fill="white" stroke="#e8621a" stroke-width="1.2"/>
+            <text x="781" y="188" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#e8621a">AUTO</text>
+
+            <!-- Shopify status — bottom right, same column as Customer notif above -->
+            <rect x="816" y="150" width="136" height="78" rx="8" fill="#1a6b4a"/>
+            <text x="884" y="178" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Shopify</text>
+            <text x="884" y="196" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Order status updated</text>
+            <text x="884" y="214" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,0.6)">"On the way"</text>
+
+            <!-- Vertical up: Shopify status → Customer notif -->
+            <line x1="884" y1="150" x2="884" y2="92" stroke="#adb5c7" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Bottom note -->
+            <rect x="8" y="248" width="944" height="30" rx="6" fill="#fdf2ec" stroke="#e8621a" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="480" y="268" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#8a3a0a">Zero manual steps. Zero data entry. The entire order lifecycle is automated.</text>
+          </svg>
+        </div>
+
+        <!-- PRODUCT FLOW -->
+        <div class="flow-diagram" id="flow-product">
+          <svg viewBox="0 0 820 195" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <defs>
+              <marker id="arr2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#adb5c7"/></marker>
+              <marker id="arr-auto2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e8621a"/></marker>
+            </defs>
+
+            <rect x="8" y="28" width="185" height="72" rx="8" fill="#5a3472"/>
+            <text x="100" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Odoo</text>
+            <text x="100" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Product manager adds</text>
+            <text x="100" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">new shoe SKU</text>
+
+            <!-- Arrow: AUTO pill above, detail text below -->
+            <line x1="193" y1="64" x2="267" y2="64" stroke="#e8621a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-auto2)"/>
+            <rect x="207" y="51" width="52" height="16" rx="8" fill="white" stroke="#e8621a" stroke-width="1.2"/>
+            <text x="233" y="63" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#e8621a">AUTO SYNC</text>
+            <text x="230" y="81" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#adb5c7">name · images · price · variants</text>
+
+            <rect x="270" y="28" width="185" height="72" rx="8" fill="#1a6b4a"/>
+            <text x="362" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Shopify Store</text>
+            <text x="362" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Product published</text>
+            <text x="362" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">automatically</text>
+
+            <!-- Arrow: plain grey, label below -->
+            <line x1="455" y1="64" x2="529" y2="64" stroke="#adb5c7" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <text x="492" y="81" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#adb5c7">same data</text>
+
+            <rect x="532" y="28" width="185" height="72" rx="8" fill="#1a6b4a"/>
+            <text x="624" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Mobile App</text>
+            <text x="624" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Product appears</text>
+            <text x="624" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">instantly</text>
+
+            <rect x="8" y="152" width="709" height="30" rx="6" fill="#fdf2ec" stroke="#e8621a" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="362" y="172" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#8a3a0a">One action in Odoo. Live on website and app simultaneously. No developer needed.</text>
+          </svg>
+        </div>
+
+        <!-- INVENTORY FLOW -->
+        <div class="flow-diagram" id="flow-inventory">
+          <svg viewBox="0 0 820 185" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <defs>
+              <marker id="arr3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#adb5c7"/></marker>
+              <marker id="arr-auto3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e8621a"/></marker>
+            </defs>
+
+            <rect x="8" y="28" width="185" height="72" rx="8" fill="#5a3472"/>
+            <text x="100" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Odoo</text>
+            <text x="100" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Stock updated</text>
+            <text x="100" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">(receipt or adjustment)</text>
+
+            <!-- REAL-TIME pill badge above arrow -->
+            <line x1="193" y1="64" x2="267" y2="64" stroke="#e8621a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-auto3)"/>
+            <rect x="201" y="51" width="60" height="16" rx="8" fill="white" stroke="#e8621a" stroke-width="1.2"/>
+            <text x="231" y="63" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#e8621a">REAL-TIME</text>
+
+            <rect x="270" y="28" width="185" height="72" rx="8" fill="#1a6b4a"/>
+            <text x="362" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Shopify</text>
+            <text x="362" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Inventory updated</text>
+            <text x="362" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">on website &amp; app</text>
+
+            <!-- plain arrow, no label -->
+            <line x1="455" y1="64" x2="529" y2="64" stroke="#adb5c7" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+            <rect x="532" y="28" width="230" height="72" rx="8" fill="#1e3a5f"/>
+            <text x="647" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Result</text>
+            <text x="647" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Overselling prevented</text>
+            <text x="647" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">"Sold out" shown automatically</text>
+
+            <rect x="8" y="148" width="754" height="30" rx="6" fill="#fdf2ec" stroke="#e8621a" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="385" y="168" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#8a3a0a">Odoo is the single source of truth for stock. Shopify always reflects it in real time.</text>
+          </svg>
+        </div>
+
+        <!-- RETURNS FLOW -->
+        <div class="flow-diagram" id="flow-return">
+          <svg viewBox="0 0 820 185" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <defs>
+              <marker id="arr4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#adb5c7"/></marker>
+              <marker id="arr-auto4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e8621a"/></marker>
+            </defs>
+
+            <rect x="8" y="28" width="148" height="72" rx="8" fill="#e8621a"/>
+            <text x="82" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Customer</text>
+            <text x="82" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Requests return</text>
+            <text x="82" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">in app</text>
+
+            <!-- plain arrow, label below -->
+            <line x1="156" y1="64" x2="214" y2="64" stroke="#adb5c7" stroke-width="1.5" marker-end="url(#arr4)"/>
+            <text x="185" y="81" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#adb5c7">submits</text>
+
+            <rect x="217" y="28" width="148" height="72" rx="8" fill="#1a6b4a"/>
+            <text x="291" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Shopify</text>
+            <text x="291" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Return request</text>
+            <text x="291" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">logged</text>
+
+            <!-- AUTO pill badge above arrow -->
+            <line x1="365" y1="64" x2="423" y2="64" stroke="#e8621a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-auto4)"/>
+            <rect x="373" y="51" width="46" height="16" rx="8" fill="white" stroke="#e8621a" stroke-width="1.2"/>
+            <text x="396" y="63" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#e8621a">AUTO</text>
+
+            <rect x="426" y="28" width="148" height="72" rx="8" fill="#5a3472"/>
+            <text x="500" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Odoo</text>
+            <text x="500" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Return order</text>
+            <text x="500" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">created</text>
+
+            <!-- plain arrow, no label -->
+            <line x1="574" y1="64" x2="632" y2="64" stroke="#adb5c7" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+            <rect x="635" y="28" width="177" height="72" rx="8" fill="#1e3a5f"/>
+            <text x="723" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="white">Result</text>
+            <text x="723" y="74" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Stock restocked in Odoo</text>
+            <text x="723" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">Refund processed</text>
+
+            <rect x="8" y="148" width="804" height="30" rx="6" fill="#fdf2ec" stroke="#e8621a" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="410" y="168" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#8a3a0a">Returns handled end-to-end automatically. Stock and accounting adjust in Odoo with no manual entry.</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TEAM -->
+    <div class="section">
+      <div class="section-num">04 — Resource reality</div>
+      <h2 class="section-title">What your team actually manages.</h2>
+      <p class="section-lead">The operations team continues working in Odoo without any change to their workflows. The marketing team gains access to Shopify — a platform designed specifically for non-technical users. No new department, no new headcount required.</p>
+
+      <div class="team-grid">
+        <div class="team-panel p-odoo">
+          <div class="team-panel-tag tag-odoo">Operations — No Change</div>
+          <h4>Your operations team stays in Odoo, exactly as today.</h4>
+          <ul class="team-list">
+            <li>Inventory &amp; stock management</li>
+            <li>Purchase orders &amp; suppliers</li>
+            <li>Delivery &amp; logistics</li>
+            <li>Accounting &amp; invoicing</li>
+            <li>Operational reporting</li>
+          </ul>
+          <p class="team-note">The only difference: Go Runner orders arrive in Odoo automatically from Shopify — no manual entry required. Fulfillment proceeds as normal.</p>
+        </div>
+        <div class="team-panel p-shopify">
+          <div class="team-panel-tag tag-shopify">Marketing — Empowered, not burdened</div>
+          <h4>Shopify is purpose-built for non-technical teams.</h4>
+          <ul class="team-list">
+            <li>Products &amp; content — no developer needed</li>
+            <li>Promotions, discounts &amp; campaigns</li>
+            <li>Email &amp; SMS via Klaviyo (drag-and-drop)</li>
+            <li>Customer reviews &amp; loyalty program</li>
+            <li>Analytics &amp; performance dashboard</li>
+          </ul>
+          <p class="team-note">Updating the store — new products, new promotions, new banners — takes minutes. No tickets, no developer, no waiting for a deployment window.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. TIMELINE -->
+    <div class="section">
+      <div class="section-num">05 — Development effort &amp; timeline</div>
+      <h2 class="section-title">Less time to launch. Less ongoing dependency.</h2>
+      <p class="section-lead">The mobile app is where the difference is most significant. Building on Odoo's API requires building every screen, every feature, and every integration from scratch with no ecosystem support. Shopify's Storefront API is designed specifically for this purpose, with open-source templates, established patterns, and Shopify's own mobile engineering team behind it.</p>
+
+      <div class="timeline-grid">
+        <!-- Option A -->
+        <div class="tl-card">
+          <div class="tl-head a">
+            <div class="option-label">Option A</div>
+            <h4>Odoo Multi-Website + Custom App</h4>
+          </div>
+          <div class="tl-body">
+            <div class="tl-row">
+              <div class="tl-row-top"><span class="tl-task">Odoo Website (2nd site, custom theme)</span><span class="tl-weeks">7 wks</span></div>
+              <div class="tl-bar-bg"><div class="tl-bar bar-grey" style="width:24%"></div></div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-row-top"><span class="tl-task warn">Mobile App — built on Odoo API from scratch</span><span class="tl-weeks warn">22 wks</span></div>
+              <div class="tl-sub">No ecosystem. No starter kits. Every screen is custom code against Odoo's JSON-RPC API.</div>
+              <div class="tl-bar-bg"><div class="tl-bar bar-red" style="width:76%"></div></div>
+            </div>
+          </div>
+          <div class="tl-total">
+            <span class="lbl">Total (sequential)</span>
+            <span class="val">29 weeks</span>
+          </div>
+          <div class="tl-footer warn">⚠ After launch: every app content change or new feature requires an Odoo developer and an App Store resubmission.</div>
+        </div>
+
+        <!-- Option B -->
+        <div class="tl-card">
+          <div class="tl-head b">
+            <div class="option-label">Option B — Recommended</div>
+            <h4>Shopify + Odoo Connector + App</h4>
+          </div>
+          <div class="tl-body">
+            <div class="tl-row">
+              <div class="tl-row-top"><span class="tl-task">Shopify Store Setup</span><span class="tl-weeks" style="color:#1a6b4a;">5 wks</span></div>
+              <div class="tl-bar-bg"><div class="tl-bar bar-green" style="width:17%"></div></div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-row-top"><span class="tl-task">Odoo ↔ Shopify Connector <span style="font-size:11px; color:#adb5c7; font-weight:400;">(runs in parallel)</span></span><span class="tl-weeks" style="color:#e8621a;">5–6 wks</span></div>
+              <div class="tl-bar-bg"><div class="tl-bar bar-orange" style="width:21%"></div></div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-row-top"><span class="tl-task good">Mobile App — Shopify Storefront API</span><span class="tl-weeks good">15 wks</span></div>
+              <div class="tl-sub">Proven GraphQL API. Open-source React Native templates. Shopify's own mobile tech stack.</div>
+              <div class="tl-bar-bg"><div class="tl-bar bar-blue" style="width:52%"></div></div>
+            </div>
+          </div>
+          <div class="tl-total">
+            <span class="lbl">Effective (parallel)</span>
+            <span class="val" style="color:#e8621a;">~20 weeks</span>
+          </div>
+          <div class="tl-footer good">✓ After launch: app content updates automatically via Shopify. Marketing team manages promotions independently.</div>
+        </div>
+      </div>
+
+      <div class="savings-box">
+        <div>
+          <h4>7 weeks saved on the mobile app alone.</h4>
+          <p>And that's before accounting for ongoing savings. Every future app content update on Option A requires a developer and an App Store submission cycle. On Option B, Shopify changes reflect in the app instantly — no release required.</p>
+        </div>
+        <div class="savings-num">−7<br><small>weeks</small></div>
+      </div>
+    </div>
+
+    <!-- 6. RECOMMENDATION -->
+    <div class="section">
+      <div class="section-num">06 — Recommendation</div>
+      <h2 class="section-title">The answer is better architecture, not more resources.</h2>
+      <p class="section-lead">The concern about managing two platforms is valid in principle, but does not reflect how this architecture operates in practice. The integration does the heavy lifting. The marketing team gains capability, not workload. The operations team changes nothing.</p>
+
+      <div class="rec-pillars">
+        <div class="rec-pillar">
+          <h4>Less developer dependency, not more.</h4>
+          <p>Marketing manages the store independently. Operations stays in Odoo. The developer builds the integration once — then steps back. Day-to-day management requires no technical skills on either platform.</p>
+        </div>
+        <div class="rec-pillar">
+          <h4>The integration does the heavy lifting.</h4>
+          <p>Orders, inventory, fulfillment, and returns flow automatically between Shopify and Odoo. The connector is built once and runs continuously — eliminating manual data entry across the board.</p>
+        </div>
+        <div class="rec-pillar">
+          <h4>Built on proven technology.</h4>
+          <p>Shopify's Storefront API powers thousands of custom mobile apps globally. React Native is Shopify's own mobile stack, backed by five years of production investment. This is not experimental.</p>
+        </div>
+      </div>
+
+      <div class="closing-line">
+        <p><span>Shopify</span> handles the customer experience.<br><span>Odoo</span> handles the operations.<br>The integration connects them <span>automatically</span> — with no ongoing manual work required from the team.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showFlow(name, btn) {
+  document.querySelectorAll('.flow-diagram').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.flow-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('flow-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
